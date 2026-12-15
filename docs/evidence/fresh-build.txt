@@ -1,0 +1,19 @@
+Fresh tracked-source directory (no generated output copied).
+First offline npm ci: ENOTCACHED (missing yallist package); corrected by rerunning normal npm ci with registry access.
+Backend: mvn -o -B -ntp clean verify (existing Maven dependency cache)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.74 s -- in com.medchain.common.SecurityPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.medchain.billing.BillingMathTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.13 s -- in com.medchain.WorkflowTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Frontend: npm ci (online), npm test, npm run build
+added 200 packages in 19s
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  6.65s (transform 35%, environment 34%, tests 22%, import 9%)
+✓ built in 17.74s
+Backend exit=0; frontend exit=0
+FRESH_BUILD_PASS

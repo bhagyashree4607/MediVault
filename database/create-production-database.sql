@@ -1,0 +1,23 @@
+-- Run only as database administrator. Separate database, separate account.
+CREATE DATABASE IF NOT EXISTS medchain_prod CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- Create 'medchain_prod_migrator'@'localhost' with a unique password in Workbench first.
+-- GRANT ALL PRIVILEGES ON medchain_prod.* TO 'medchain_prod_migrator'@'localhost';
+-- Never grant global permissions. Flyway creates the tables.
+-- Production application account: create medchain_prod_app separately, no schema-wide DDL.
+-- Run these grants AFTER the migration account has created all tables.
+-- Grant read access to application tables, then narrowly grant writes:
+-- GRANT SELECT ON medchain_prod.* TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT ON medchain_prod.app_users TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT ON medchain_prod.medicine_categories TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT, UPDATE ON medchain_prod.medicines TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT, UPDATE ON medchain_prod.suppliers TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT, UPDATE ON medchain_prod.medicine_batches TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT ON medchain_prod.purchase_receipts TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT ON medchain_prod.purchase_receipt_items TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT, UPDATE ON medchain_prod.sales_invoices TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT ON medchain_prod.invoice_items TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT ON medchain_prod.payments TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT ON medchain_prod.inventory_transactions TO 'medchain_prod_app'@'localhost';
+-- GRANT INSERT ON medchain_prod.audit_logs TO 'medchain_prod_app'@'localhost';
+-- GRANT SELECT, UPDATE ON medchain_prod.stock_guard TO 'medchain_prod_app'@'localhost';
+-- No DELETE or audit log UPDATE grants. Validate on a staging server first.

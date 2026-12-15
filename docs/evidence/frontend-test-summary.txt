@@ -1,0 +1,25 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> medchain-frontend@1.0.0 test
+> node --test test/format.test.js && vitest run
+
+✔ search is case-insensitive and searches all nominated fields (2.06563ms)
+✔ formats INR and dates (42.4124ms)
+✔ CSV prevents formula interpretation and escapes quotes (0.362545ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 278.150019
+
+ RUN  v5.1.2 /workspace/scratch/6be8395d5278/medchain/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:26:59
+   Duration  3.41s (environment 49%, transform 25%, tests 15%, import 11%)
+

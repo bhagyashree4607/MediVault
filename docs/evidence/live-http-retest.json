@@ -1,0 +1,17 @@
+[
+  {
+    "case": "LIVE-01",
+    "status": "PASS",
+    "detail": "Real HTTP via Vite proxy: login, catalogue, supplier, two batches, FEFO, invoice total 70.56, remaining 4, PDF, dashboard."
+  },
+  {
+    "case": "LIVE-02",
+    "status": "PASS",
+    "detail": "Live reviewer login, all principal read endpoints, POST medicine/invoice denied HTTP 403 with valid CSRF, stock remains 4."
+  },
+  {
+    "case": "LIVE-03",
+    "status": "NOT RUN",
+    "detail": "Browser automation blocked or incomplete: Error; see local browser diagnostics"
+  }
+]

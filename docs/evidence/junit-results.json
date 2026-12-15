@@ -1,0 +1,98 @@
+[
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "purchaseRollbackOnSecondItemFailure",
+    "seconds": 12.015,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "hostileInputPasswordHashAndAuthenticationThrottle",
+    "seconds": 2.851,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "purchaseFefoInvoicePdfIdempotencyAndReports",
+    "seconds": 0.942,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "unsupportedCancellationAndReturnDoNotChangeRecords",
+    "seconds": 0.41,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "expiryBoundarySupplierAuditAndReportTotals",
+    "seconds": 0.474,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "authAndRoleProtection",
+    "seconds": 2.009,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "validationAndDuplicateRequestsPreserveData",
+    "seconds": 0.487,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "concurrentCheckoutDoesNotOversell",
+    "seconds": 0.429,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "reviewerCanInspectButCannotMutate",
+    "seconds": 0.889,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "medicineEditArchiveMultipleItemsAndHistoricalPrices",
+    "seconds": 0.437,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.WorkflowTest",
+    "method": "rejectsExpiredRestrictedAndInsufficientStock",
+    "seconds": 0.424,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.billing.BillingMathTest",
+    "method": "fullDiscount",
+    "seconds": 0.001,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.billing.BillingMathTest",
+    "method": "roundsTaxAfterDiscount",
+    "seconds": 0.0,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.common.SecurityPolicyTest",
+    "method": "throttleExpires",
+    "seconds": 0.071,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.common.SecurityPolicyTest",
+    "method": "simulatedDatabaseFailureHasSafe503",
+    "seconds": 0.057,
+    "result": "PASS"
+  },
+  {
+    "class": "com.medchain.common.SecurityPolicyTest",
+    "method": "databaseTargetsAreSeparated",
+    "seconds": 0.003,
+    "result": "PASS"
+  }
+]

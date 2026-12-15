@@ -1,0 +1,12 @@
+import React,{useState} from 'react';
+import {api} from './api.js';
+import {useResource,Resource,Heading,Panel,Table,Field,AddButton,Modal,FormActions,Message,useSubmit,Badge} from './components.jsx';
+const empty={name:'',email:'',password:'',role:'PHARMACIST'};
+export default function Users({allowReviewer=false}={}){
+ const resource=useResource('/admin/users'),[open,setOpen]=useState(false),[form,setForm]=useState(empty),[success,setSuccess]=useState('');
+ const {busy,error,run}=useSubmit();const audit=useResource('/admin/audit');
+ return <><Heading title="Team accounts" subtitle="Register authorized employees and manage access roles." action={<AddButton onClick={()=>{setForm(empty);setOpen(true);}}>Register employee</AddButton>}/>
+ <Message success={success}/><Panel><Resource resource={resource}>{d=><Table rows={d} columns={[{label:'Name',key:'name'},{label:'Email',key:'email'},{label:'Role',render:r=><Badge tone={r.role==='ADMIN'?'teal':'neutral'}>{r.role}</Badge>}]}/>}</Resource></Panel>
+ <Panel title="Audit trail"><Resource resource={audit}>{d=><Table rows={d} columns={[{label:"Action",key:"action"},{label:"Entity ID",key:"entity_id"},{label:"Actor",key:"actor_name"},{label:"Recorded at",key:"created_at"}]}/>}</Resource></Panel>
+ {open&&<Modal title="Register employee" onClose={()=>setOpen(false)}><form onSubmit={e=>{e.preventDefault();run(async()=>{await api('/admin/users',{method:'POST',body:form});setOpen(false);setForm(empty);setSuccess('Employee registered.');resource.reload();audit.reload();});}}><Message error={error}/><div className="form-grid"><Field label="Full name"><input required maxLength={100} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></Field><Field label="Email"><input required type="email" maxLength={190} value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></Field><Field label="Initial password"><input required type="password" autoComplete="new-password" minLength={12} maxLength={72} value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/></Field><Field label="Role"><select value={form.role} onChange={e=>setForm({...form,role:e.target.value})}><option value="PHARMACIST">Pharmacist</option><option value="ADMIN">Admin</option>{allowReviewer&&<option value="REVIEWER">Reviewer (read-only)</option>}</select></Field></div><FormActions busy={busy} onClose={()=>setOpen(false)} label="Register employee"/></form></Modal>}</>;
+}
